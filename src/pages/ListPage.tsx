@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import ClassCard from '../components/ClassCard'
 import { deleteClass, getClasses } from '../services/classService'
 import type { FitnessClass } from '../types'
-
+import { Link } from 'react-router-dom'
 export default function ListPage() {
   const [classes, setClasses] = useState<FitnessClass[]>([])
   const [loading, setLoading] = useState(true)
@@ -30,7 +30,7 @@ export default function ListPage() {
   return (
     <main>
       <h1>Fitness Classes</h1>
-
+      <p><Link to="/add">Add a class</Link></p>
       <label htmlFor="search">Search classes</label>{' '}
       <input
         id="search"
