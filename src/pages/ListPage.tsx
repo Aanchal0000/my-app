@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import ClassCard from '../components/ClassCard'
-import { getClasses } from '../services/classService'
+import { deleteClass, getClasses } from '../services/classService'
 import type { FitnessClass } from '../types'
 
 export default function ListPage() {
@@ -19,7 +19,14 @@ export default function ListPage() {
   const filtered = classes.filter((item) =>
     item.name.toLowerCase().includes(search.toLowerCase()),
   )
-
+  const handleDelete = async (id: number) => {
+    try {
+      await deleteClass(id)
+      setClasses((current) => current.filter((item) => item.id !== id))
+    } catch {
+      setError('Sorry, we could not delete that class. Please try again.')
+    }
+  }
   return (
     <main>
       <h1>Fitness Classes</h1>
@@ -40,7 +47,7 @@ export default function ListPage() {
 
       <ul>
         {filtered.map((item) => (
-          <ClassCard key={item.id} fitnessClass={item} />
+                    <ClassCard key={item.id} fitnessClass={item} onDelete={handleDelete} />
         ))}
       </ul>
     </main>
