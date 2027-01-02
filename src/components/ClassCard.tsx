@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import type { FitnessClass } from '../types'
 import { Link } from 'react-router-dom'
+import type { FitnessClass } from '../types'
 
 type Props = {
   fitnessClass: FitnessClass
@@ -30,10 +30,11 @@ export default function ClassCard({ fitnessClass, onDelete }: Props) {
           <button onClick={() => setConfirming(false)}>Cancel</button>
         </p>
       ) : (
-                <>
+        <>
           <Link to={`/edit/${fitnessClass.id}`}>Edit</Link>{' '}
           <button onClick={() => setConfirming(true)}>Delete</button>
         </>
+      )}
     </li>
   )
 }
